@@ -1,0 +1,17 @@
+/* Overlay mais escuro para o hero section */
+.hero-section .bg-white\/85 {
+  background-color: rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Ajustar textos para ficarem visíveis no fundo escuro */
+.hero-section h1,
+.hero-section p,
+.hero-section span {
+  color: white !important;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* Deixar botão mais visível */
+.hero-section button {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}

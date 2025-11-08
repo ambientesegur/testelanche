@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toca Burgers - Produto</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f5f5f5;
+      color: #333;
+      padding-bottom: 80px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      min-height: 100vh;
+    }
+
+    .header {
+      background: transparent;
+      color: #000;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      color: #000;
+      font-size: 20px;
+      cursor: pointer;
+      padding: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .header h1 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .image-container {
+      padding: 0 20px;
+      margin-bottom: 10px;
+    }
+
+    .product-image {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .product-info {
+      padding: 20px;
+    }
+
+    .product-title {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #000;
+    }
+
+    .product-description {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .price-section {
+      margin-bottom: 20px;
+    }
+
+    .price-old {
+      font-size: 14px;
+      color: #999;
+      text-decoration: line-through;
+    }
+
+    .price-new {
+      font-size: 28px;
+      font-weight: bold;
+      color: #22c55e;
+      margin: 5px 0;
+    }
+
+    .stock-info {
+      font-size: 12px;
+      color: #ef4444;
+      font-weight: 500;
+    }
+
+    .section {
+      padding: 20px;
+      border-top: 1px solid #e5e5e5;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 5px;
+      color: #000;
+    }
+
+    .section-subtitle {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 15px;
+    }
+
+    .option-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .option-item:last-child {
+      border-bottom: none;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .option-label input[type="checkbox"],
+    .option-label input[type="radio"] {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+      accent-color: #22c55e;
+    }
+
+    .option-name {
+      font-size: 15px;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .option-price {
+      font-size: 14px;
+      color: #666;
+      font-weight: 500;
+    }
+
+    .notes-section {
+      padding: 20px;
+      border-top: 1px solid #e5e5e5;
+    }
+
+    .notes-label {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .notes-input {
+      width: 100%;
+      min-height: 80px;
+      padding: 12px;
+      border: 1px solid #e5e5e5;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      resize: vertical;
+    }
+
+    .notes-counter {
+      font-size: 12px;
+      color: #999;
+      margin-top: 5px;
+      text-align: right;
+    }
+
+    .footer-fixed {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      border-top: 2px solid #e5e5e5;
+      padding: 15px 20px;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    }
+
+    .footer-content {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .total-price {
+      font-size: 24px;
+      font-weight: bold;
+      color: #22c55e;
+    }
+
+    .submit-btn {
+      flex: 1;
+      background: #000;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .submit-btn:hover {
+      background: #333;
+    }
+
+    .submit-btn:active {
+      transform: scale(0.98);
+    }
+
+    @media (max-width: 600px) {
+      .product-image {
+        height: 220px;
+      }
+      
+      .image-container {
+        padding: 0 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <button class="back-btn" onclick="goBack()">←</button>
+      <h1>VOLTAR</h1>
+    </div>
+
+    <div class="image-container">
+      <img id="productImage" class="product-image" src="" alt="Produto">
+    </div>
+
+    <div class="product-info">
+      <h2 class="product-title" id="productTitle">Carregando...</h2>
+      <p class="product-description" id="productDescription"></p>
+      
+      <div class="price-section">
+        <div class="price-old" id="priceOld"></div>
+        <div class="price-new" id="priceNew">R$ 0,00</div>
+        <div class="stock-info" id="stockInfo"></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3 class="section-title">Adicionais:</h3>
+      <p class="section-subtitle">Escolha até 2 opções</p>
+      <div id="additionalsContainer"></div>
+    </div>
+
+    <div class="section">
+      <h3 class="section-title">Refrigerantes:</h3>
+      <p class="section-subtitle">Escolha 1 opção</p>
+      <div id="drinksContainer"></div>
+    </div>
+
+    <div class="notes-section">
+      <label class="notes-label">Adicionar algum detalhe?</label>
+      <textarea 
+        id="notesInput" 
+        class="notes-input" 
+        placeholder="Ex: sem cebola, ponto da carne, etc..."
+        maxlength="140"
+      ></textarea>
+      <div class="notes-counter"><span id="charCount">0</span>/140</div>
+    </div>
+  </div>
+
+  <div class="footer-fixed">
+    <div class="footer-content">
+      <div class="total-price" id="totalPrice">R$ 0,00</div>
+      <button class="submit-btn" id="submitBtn">FINALIZAR PEDIDO</button>
+    </div>
+  </div>
+
+  <script src="/assets/product-descriptions.js"></script>
+  <script>
+    // Função para voltar - sempre funciona
+    function goBack() {
+      if (document.referrer && document.referrer.includes(window.location.host)) {
+        window.history.back();
+      } else {
+        window.location.href = '/';
+      }
+    }
+
+    // Dados dos adicionais e bebidas
+    const additionals = [
+      { id: 'add-1', name: 'Cebola caramelizada', price: 0 },
+      { id: 'add-2', name: 'Queijo Provolone', price: 0 },
+      { id: 'add-3', name: 'Hambúrguer extra', price: 0 },
+      { id: 'add-4', name: 'Alface e tomate', price: 0 },
+      { id: 'add-5', name: 'Catupiry', price: 0 },
+      { id: 'add-6', name: 'Bacon', price: 0 }
+    ];
+
+    const drinks = [
+      { id: 'drink-1', name: 'Guaraná Antarctica', price: 0 },
+      { id: 'drink-2', name: 'Fanta Laranja', price: 0 },
+      { id: 'drink-3', name: 'Coca-Cola', price: 0 },
+      { id: 'drink-4', name: 'Guaraná Antarctica Zero', price: 0 },
+      { id: 'drink-5', name: 'Fanta Zero', price: 0 },
+      { id: 'drink-6', name: 'Coca-Cola Zero', price: 0 }
+    ];
+
+    // Obter dados do produto da URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const productData = {
+      id: urlParams.get('id') || '',
+      name: urlParams.get('name') || '',
+      description: urlParams.get('desc') || '',
+      price: parseFloat(urlParams.get('price') || '0'),
+      oldPrice: parseFloat(urlParams.get('oldPrice') || '0'),
+      image: urlParams.get('image') || '',
+      stock: urlParams.get('stock') || ''
+    };
+
+    let basePrice = productData.price;
+    let selectedAdditionals = [];
+    let selectedDrink = null;
+
+    // Renderizar informações do produto
+    document.getElementById('productImage').src = productData.image || '/assets/burger_background.jpg';
+    document.getElementById('productTitle').textContent = productData.name;
+    document.getElementById('productDescription').textContent = productData.description;
+    document.getElementById('priceNew').textContent = `R$ ${productData.price.toFixed(2).replace('.', ',')}`;
+    
+    if (productData.oldPrice && productData.oldPrice > productData.price) {
+      document.getElementById('priceOld').textContent = `de R$ ${productData.oldPrice.toFixed(2).replace('.', ',')} por`;
+    }
+
+    if (productData.stock) {
+      document.getElementById('stockInfo').textContent = `apenas ${productData.stock} combos disponíveis`;
+    }
+
+    // Renderizar adicionais
+    const additionalsContainer = document.getElementById('additionalsContainer');
+    additionals.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'option-item';
+      div.innerHTML = `
+        <label class="option-label">
+          <input type="checkbox" value="${item.id}" data-price="${item.price}" onchange="updateAdditionals(event)">
+          <span class="option-name">${item.name}</span>
+        </label>
+        <span class="option-price">${item.price.toFixed(2)}</span>
+      `;
+      additionalsContainer.appendChild(div);
+    });
+
+    // Renderizar bebidas
+    const drinksContainer = document.getElementById('drinksContainer');
+    drinks.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'option-item';
+      div.innerHTML = `
+        <label class="option-label">
+          <input type="radio" name="drink" value="${item.id}" data-price="${item.price}" onchange="updateDrink()">
+          <span class="option-name">${item.name}</span>
+        </label>
+        <span class="option-price">${item.price.toFixed(2)}</span>
+      `;
+      drinksContainer.appendChild(div);
+    });
+
+    // Contador de caracteres
+    const notesInput = document.getElementById('notesInput');
+    const charCount = document.getElementById('charCount');
+    notesInput.addEventListener('input', () => {
+      charCount.textContent = notesInput.value.length;
+    });
+
+    // Atualizar adicionais
+    function updateAdditionals(event) {
+      const checkboxes = document.querySelectorAll('#additionalsContainer input[type="checkbox"]');
+      const checkedBoxes = Array.from(checkboxes).filter(cb => cb.checked);
+      const clickedCheckbox = event ? event.target : null;
+      
+      // Limitar a 2 opções - impedir a marcação da terceira
+      if (checkedBoxes.length > 2 && clickedCheckbox && clickedCheckbox.checked) {
+        // Desmarcar o checkbox que acabou de ser clicado (o que causou o overflow)
+        clickedCheckbox.checked = false;
+        // Atualizar a lista após desmarcar
+        const updatedChecked = Array.from(checkboxes).filter(cb => cb.checked);
+        selectedAdditionals = updatedChecked.map(cb => ({
+          id: cb.value,
+          price: parseFloat(cb.dataset.price)
+        }));
+      } else {
+        selectedAdditionals = checkedBoxes.map(cb => ({
+          id: cb.value,
+          price: parseFloat(cb.dataset.price)
+        }));
+      }
+
+      // Desabilitar/habilitar checkboxes baseado no limite
+      if (selectedAdditionals.length >= 2) {
+        checkboxes.forEach(cb => {
+          if (!cb.checked) cb.disabled = true;
+        });
+      } else {
+        checkboxes.forEach(cb => cb.disabled = false);
+      }
+
+      updateTotalPrice();
+    }
+
+    // Atualizar bebida
+    function updateDrink() {
+      const selectedRadio = document.querySelector('input[name="drink"]:checked');
+      selectedDrink = selectedRadio ? {
+        id: selectedRadio.value,
+        price: parseFloat(selectedRadio.dataset.price)
+      } : null;
+      updateTotalPrice();
+    }
+
+    // Atualizar preço total
+    function updateTotalPrice() {
+      let total = basePrice;
+      
+      selectedAdditionals.forEach(add => {
+        total += add.price;
+      });
+
+      if (selectedDrink) {
+        total += selectedDrink.price;
+      }
+
+      document.getElementById('totalPrice').textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+    }
+
+    // Mapeamento de produtos para links de checkout
+    const checkoutLinks = {
+      // Combos
+      'product-combo-3': 'https://pagshoponline.com/checkout/cmhpqmpmq0naafntjdra3l1rq?offer=MUHAC3K',
+      'product-combo-1': 'https://pagshoponline.com/checkout/cmhpqmpmq0naafntjdra3l1rq?offer=MUHAC3K',
+      'product-combo-2': 'https://pagshoponline.com/checkout/cmhqh447d02fwtl4o8j3zmf2t?offer=ASCRY47',
+      'product-combo-4': 'https://pagshoponline.com/checkout/cmhqh6vim02i7tl4oubusn9w0?offer=5C3DPYN',
+      
+      // Hambúrgueres Artesanais
+      'product-toca-cheddar': 'https://pagshoponline.com/checkout/cmhqjd7oi047rtl4olsrij376?offer=AZ8BCUP',
+      'product-toca-chespy-bacon': 'https://pagshoponline.com/checkout/cmhqjfa9t04qpryap8a51yrud?offer=AMYIEBV',
+      'product-toca-artesanal-completo': 'https://pagshoponline.com/checkout/cmhqjmi5404vjryapyk948rs7?offer=TPPM6YY',
+      'product-toca-picanha': 'https://pagshoponline.com/checkout/cmhqjhmok04rtryapgkj1jv16?offer=2MKHG5P',
+      'product-toca-double-bacon-smash': 'https://pagshoponline.com/checkout/cmhqjjavz04dxtl4oafedqe2n?offer=NWOCDFZ',
+      'product-toca-moda-casa': 'https://pagshoponline.com/checkout/cmhqjl2jz04u2ryapup3ms92l?offer=9U5V723',
+      
+      // IDs alternativos baseados em nomes
+      'brutus-cheddar': 'https://pagshoponline.com/checkout/cmhqjd7oi047rtl4olsrij376?offer=AZ8BCUP',
+      'brutus-chespy-bacon': 'https://pagshoponline.com/checkout/cmhqjfa9t04qpryap8a51yrud?offer=AMYIEBV',
+      'brutus-picanha': 'https://pagshoponline.com/checkout/cmhqjhmok04rtryapgkj1jv16?offer=2MKHG5P'
+    };
+    
+    // Função para encontrar o link de checkout baseado no ID ou nome do produto
+    function getCheckoutLink(productId, productName) {
+      console.log('Procurando checkout para:', productId, productName);
+      
+      // Tentar pelo ID direto
+      if (checkoutLinks[productId]) {
+        return checkoutLinks[productId];
+      }
+      
+      // Tentar por nome normalizado
+      const normalizedName = productName.toLowerCase()
+        .replace(/\s+/g, '-')
+        .replace(/[áàâã]/g, 'a')
+        .replace(/[éèê]/g, 'e')
+        .replace(/[íì]/g, 'i')
+        .replace(/[óòôõ]/g, 'o')
+        .replace(/[úù]/g, 'u')
+        .replace(/ç/g, 'c');
+      
+      // Mapear por palavras-chave no nome
+      if (normalizedName.includes('cheddar')) {
+        return 'https://pagshoponline.com/checkout/cmhqjd7oi047rtl4olsrij376?offer=AZ8BCUP';
+      }
+      if (normalizedName.includes('chespy') || (normalizedName.includes('bacon') && !normalizedName.includes('double'))) {
+        return 'https://pagshoponline.com/checkout/cmhqjfa9t04qpryap8a51yrud?offer=AMYIEBV';
+      }
+      if (normalizedName.includes('picanha')) {
+        return 'https://pagshoponline.com/checkout/cmhqjhmok04rtryapgkj1jv16?offer=2MKHG5P';
+      }
+      if (normalizedName.includes('double') && (normalizedName.includes('bacon') || normalizedName.includes('smash'))) {
+        return 'https://pagshoponline.com/checkout/cmhqjjavz04dxtl4oafedqe2n?offer=NWOCDFZ';
+      }
+      if (normalizedName.includes('artesanal') && normalizedName.includes('completo')) {
+        return 'https://pagshoponline.com/checkout/cmhqjmi5404vjryapyk948rs7?offer=TPPM6YY';
+      }
+      if (normalizedName.includes('moda') && normalizedName.includes('casa')) {
+        return 'https://pagshoponline.com/checkout/cmhqjl2jz04u2ryapup3ms92l?offer=9U5V723';
+      }
+      if (normalizedName.includes('rodizio') || productId === 'product-combo-4') {
+        return 'https://pagshoponline.com/checkout/cmhqh6vim02i7tl4oubusn9w0?offer=5C3DPYN';
+      }
+      if (normalizedName.includes('brutus') && normalizedName.includes('duplo')) {
+        return 'https://pagshoponline.com/checkout/cmhqh447d02fwtl4o8j3zmf2t?offer=ASCRY47';
+      }
+      if (productId.includes('combo-3') || productId.includes('combo-1')) {
+        return 'https://pagshoponline.com/checkout/cmhpqmpmq0naafntjdra3l1rq?offer=MUHAC3K';
+      }
+      
+      return null;
+    }
+
+    // Finalizar pedido
+    document.getElementById('submitBtn').addEventListener('click', () => {
+      // Validação: verificar se adicionais e refrigerante foram selecionados
+      if (selectedAdditionals.length === 0) {
+        document.getElementById('additionalsContainer').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      if (!selectedDrink) {
+        document.getElementById('drinksContainer').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      const orderData = {
+        product: productData,
+        additionals: selectedAdditionals,
+        drink: selectedDrink,
+        notes: notesInput.value,
+        total: calculateTotal()
+      };
+
+      // Salvar no localStorage
+      localStorage.setItem('currentOrder', JSON.stringify(orderData));
+      
+      // Redirecionar para o checkout
+      const checkoutUrl = getCheckoutLink(productData.id, productData.name);
+      if (checkoutUrl) {
+        console.log('Redirecionando para checkout:', checkoutUrl);
+        window.location.href = checkoutUrl;
+      } else {
+        console.error('Link de checkout não encontrado para o produto:', productData.id, productData.name);
+        alert('Produto não disponível no momento. Entre em contato conosco.');
+      }
+    });
+
+    function calculateTotal() {
+      let total = basePrice;
+      selectedAdditionals.forEach(add => total += add.price);
+      if (selectedDrink) total += selectedDrink.price;
+      return total;
+    }
+
+    function generateWhatsAppMessage(order) {
+      let msg = `🍔 *Pedido Toca Burgers*\n\n`;
+      msg += `*Produto:* ${order.product.name}\n`;
+      msg += `*Preço:* R$ ${order.product.price.toFixed(2)}\n\n`;
+      
+      if (order.additionals.length > 0) {
+        msg += `*Adicionais:*\n`;
+        order.additionals.forEach(add => {
+          const addName = additionals.find(a => a.id === add.id)?.name;
+          msg += `- ${addName}\n`;
+        });
+        msg += `\n`;
+      }
+
+      if (order.drink) {
+        const drinkName = drinks.find(d => d.id === order.drink.id)?.name;
+        msg += `*Bebida:* ${drinkName}\n\n`;
+      }
+
+      if (order.notes) {
+        msg += `*Observações:* ${order.notes}\n\n`;
+      }
+
+      msg += `*Total: R$ ${order.total.toFixed(2)}*`;
+      return msg;
+    }
+
+    // Inicializar preço
+    updateTotalPrice();
+  </script>
+</body>
+</html>
